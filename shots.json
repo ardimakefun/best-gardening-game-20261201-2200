@@ -1,0 +1,6 @@
+[
+  { "name": "1-spring-watering.jpg", "query": "?shot=spring&seed=42" },
+  { "name": "2-summer-market.jpg", "query": "?shot=summerMarket&seed=42" },
+  { "name": "3-day-summary.jpg", "query": "?shot=summary&seed=42" },
+  { "name": "4-autumn-almanac.jpg", "query": "?shot=autumn&seed=42" }
+]

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloverstone Garden</title>
+<link rel="stylesheet" href="./styles/garden.css">
+</head>
+<body data-season="spring">
+<canvas id="game" aria-label="Cloverstone Garden interactive garden terrace"></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+
+<div class="hud" id="hud">
+  <!-- TOP BAR -->
+  <header class="top-bar">
+    <div class="panel brand-cluster panel-interactive">
+      <div>
+        <div class="brand-title">Cloverstone Garden</div>
+        <div class="brand-sub" id="goal-line">Spring Ribbon · 0 / 220g</div>
+      </div>
+      <span class="stat-pill gold" id="gold-pill">75g</span>
+      <span class="stat-pill" id="earned-pill">Earned 0g</span>
+      <span class="stat-pill" id="perk-pill" style="display:none;"></span>
+    </div>
+
+    <section class="panel calendar-panel panel-interactive" aria-label="Season Calendar">
+      <div class="calendar-header">
+        <div class="season-badge">
+          <span class="season-dot"></span>
+          <span id="season-title">Vernal Bloom · Day 1/10</span>
+        </div>
+        <div class="forecast-note" id="forecast-note">Today: Sunny · Next: Sunny</div>
+      </div>
+      <div class="calendar-strip" id="calendar-strip"></div>
+    </section>
+
+    <div class="top-actions">
+      <button class="btn btn-amber" id="btn-market" title="Seed & Tool Market [M]">Market [M]</button>
+      <button class="btn btn-primary" id="btn-end-day" title="Finish today and sleep until dawn [N]">End Day [N]</button>
+      <button class="btn" id="btn-sound" title="Toggle Audio">Sound On</button>
+      <button class="btn" id="btn-almanac" title="Botanical Almanac & Controls [H]">?</button>
+    </div>
+  </header>
+
+  <!-- MIDDLE FLANKS: Left In-Hand + Bed Soil | Right Harvest Crate -->
+  <div class="mid-row">
+    <aside class="panel side-card panel-interactive" aria-label="Tool in Hand and Soil Inspector">
+      <div class="card-title">
+        <span>In Hand</span>
+        <span id="can-tier-tag" style="font-size:10.5px;color:#63503d;">Copper Can</span>
+      </div>
+      <div class="in-hand-box">
+        <div class="in-hand-icon" id="in-hand-icon"></div>
+        <div>
+          <div class="in-hand-name" id="in-hand-name">Watering Can</div>
+          <div class="in-hand-sub" id="in-hand-sub">Click or Space on bed</div>
+        </div>
+      </div>
+      <div class="water-meter">
+        <div class="water-label">
+          <span>Can Water</span>
+          <span id="water-text">12 / 12</span>
+        </div>
+        <div class="meter-track">
+          <div class="meter-fill" id="water-fill" style="width:100%"></div>
+        </div>
+        <button class="btn btn-small" id="btn-refill">Refill at Well [R]</button>
+      </div>
+      <div class="card-title" style="margin-top:2px;">
+        <span id="inspector-bed-title">Bed #2</span>
+        <span id="inspector-family" style="font-size:10.5px;color:#63503d;">Loam</span>
+      </div>
+      <div class="inspector-box" id="bed-inspector"></div>
+    </aside>
+
+    <aside class="panel side-card panel-interactive" aria-label="Harvest Inventory">
+      <div class="card-title">
+        <span>Harvest Basket</span>
+        <span id="harvest-total-count" style="font-size:11px;color:#63503d;">0 items</span>
+      </div>
+      <div class="harvest-list" id="harvest-list"></div>
+      <div class="crate-footer">
+        <div class="inspector-row" style="font-size:11.5px;font-weight:700;">
+          <span>Crate Value</span>
+          <span id="crate-value">0g</span>
+        </div>
+        <button class="btn btn-amber" id="btn-ship">Ship Crate [B]</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- BOTTOM DOCK: Tools + Seed Inventory -->
+  <footer class="bottom-dock">
+    <div class="panel dock-panel panel-interactive">
+      <div class="tool-belt" id="tool-belt" role="toolbar" aria-label="Garden Tools"></div>
+      <div class="seed-strip" id="seed-strip" role="list" aria-label="Seed Inventory"></div>
+    </div>
+  </footer>
+</div>
+
+<!-- MODAL OVERLAY -->
+<div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="panel modal-card" id="modal-card"></div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
